@@ -29,83 +29,83 @@ The model therefore tests the hypothesis that the main change in COR comes from 
 
 The zinc oxidation inside the anode is represented by
 
-$$
+```math
 \mathrm{Zn}+4\mathrm{OH}^{-}
 \longrightarrow
 \mathrm{Zn(OH)}_{4}^{2-}+2e^{-},
-$$
+```
 
-$$
+```math
 \mathrm{Zn(OH)}_{4}^{2-}
 \longrightarrow
 \mathrm{ZnO}+\mathrm{H}_{2}\mathrm{O}+2\mathrm{OH}^{-}.
-$$
+```
 
 One ZnO molecule is produced for every two electrons transferred. The accumulated charge, number of reactions, and amount of ZnO are therefore
 
-$$
+```math
 Q_{\mathrm{tot}}(t)=\int_{0}^{t}I(t')\,dt',
-$$
+```
 
-$$
+```math
 n_{\mathrm{reactions}}(t)=\frac{Q_{\mathrm{tot}}(t)}{2e},
 \qquad
 N_{\mathrm{mol,ZnO}}(t)=
 \frac{1}{N_A}\frac{Q_{\mathrm{tot}}(t)}{2e}.
-$$
+```
 
 Using the molar mass $M_{\mathrm{ZnO}}=81.41\,\mathrm{g\,mol^{-1}}$,
 
-$$
+```math
 m_{\mathrm{ZnO}}(t)=
 \frac{M_{\mathrm{ZnO}}}{2eN_A}Q_{\mathrm{tot}}(t),
-$$
+```
 
 and its effective volume is
 
-$$
+```math
 V_{\mathrm{ZnO}}(t)=
 \frac{1}{\rho_{\mathrm{eff}}}
 \frac{M_{\mathrm{ZnO}}}{2eN_A}Q_{\mathrm{tot}}(t).
-$$
+```
 
 ## Effective density inside the anode
 
 The anode is not composed only of ZnO, so I estimated an effective density from the zinc content of the battery. If $\omega_{\mathrm{Zn}}$ is the zinc mass fraction,
 
-$$
+```math
 m_{\mathrm{Zn}}=\omega_{\mathrm{Zn}}m_{\mathrm{battery}}.
-$$
+```
 
 For an active cylindrical annulus of length $l$, external radius $R_{\mathrm{ext}}$, and collector radius $R_{\mathrm{cond}}$,
 
-$$
+```math
 V_{\mathrm{Zn,eff}}=
 \int_{R_{\mathrm{cond}}}^{R_{\mathrm{ext}}}2\pi r l\,dr.
-$$
+```
 
 The molar density of zinc is
 
-$$
+```math
 \rho_{\mathrm{mol,Zn}}=
 \frac{m_{\mathrm{Zn}}}{M_{\mathrm{Zn}}}
 \frac{1}{V_{\mathrm{Zn,eff}}}.
-$$
+```
 
 Because ZnO forms where the zinc was initially located, the model takes
 
-$$
+```math
 \rho_{\mathrm{mol,ZnO}}=
 \frac{m_{\mathrm{Zn}}}{M_{\mathrm{Zn}}}
 \frac{1}{V_{\mathrm{Zn,eff}}},
-$$
+```
 
 and hence
 
-$$
+```math
 \rho_{\mathrm{eff}}=
 \rho_{\mathrm{mol,ZnO}}M_{\mathrm{ZnO}}.
-$$
+```
 
 ## Radial-growth model
 
@@ -113,18 +113,18 @@ Microscopy of the discharged anode shows that ZnO forms radially from the separa
 
 The ZnO volume is both the annular converted volume and the volume obtained from charge balance:
 
-$$
-V_{\mathrm{ZnO}}(t)=
-\int_{R_{\mathrm{ext}}-c(t)}^{R_{\mathrm{ext}}}
-2\pi r l\,dr
-=
-\frac{1}{\rho_{\mathrm{eff}}}
+```math
+\begin{aligned}
+V_{\mathrm{ZnO}}(t)
+&=\int_{R_{\mathrm{ext}}-c(t)}^{R_{\mathrm{ext}}}2\pi r l\,dr \\
+&=\frac{1}{\rho_{\mathrm{eff}}}
 \frac{M_{\mathrm{ZnO}}}{2eN_A}Q_{\mathrm{tot}}(t).
-$$
+\end{aligned}
+```
 
 Solving for the radial front gives the equation used in the model:
 
-$$
+```math
 c(t)=R_{\mathrm{ext}}-
 \sqrt{
 R_{\mathrm{ext}}^{2}-
@@ -132,25 +132,25 @@ R_{\mathrm{ext}}^{2}-
 {2eN_A\rho_{\mathrm{eff}}\pi l}
 Q_{\mathrm{tot}}(t)
 }.
-$$
+```
 
 The implementation restricts the front to the physical interval
 
-$$
+```math
 0\leq c(t)\leq R_{\mathrm{ext}}-R_{\mathrm{cond}}.
-$$
+```
 
 With the battery geometry and material parameters used in the experiment, the model predicts
 
-$$
+```math
 c(t_f)=0.392\ \mathrm{cm}
-$$
+```
 
 at full discharge. I measured the same distance from the published anode micrograph using Tracker and obtained
 
-$$
+```math
 c(t_f)=0.395\pm0.001\ \mathrm{cm}.
-$$
+```
 
 The difference between the central values is approximately $0.76\%$.
 
@@ -160,37 +160,37 @@ The difference between the central values is approximately $0.76\%$.
 
 I separated the core into its ZnO-rich and remaining-gel contributions. Before the impact,
 
-$$
+```math
 K_{\mathrm{core}}=K_{\mathrm{ZnO}}+K_{\mathrm{gel}},
-$$
+```
 
-$$
+```math
 K_{\mathrm{core},0}=
 \frac{m_{\mathrm{ZnO}}}{2}v_0^2+
 \frac{m_{\mathrm{gel}}}{2}v_0^2.
-$$
+```
 
 For a collision, the outgoing speed is written as
 
-$$
+```math
 v_f=e v_0
 =e_{\mathrm{floor}}e_{\mathrm{material}}v_0,
-$$
+```
 
 where $e$ is the COR. After the rebound,
 
-$$
+```math
 K_{\mathrm{core},f}=
 \frac{m_{\mathrm{ZnO}}}{2}
 e_{\mathrm{floor}}^2e_{\mathrm{ZnO}}^2v_0^2
 +
 \frac{m_{\mathrm{gel}}}{2}
 e_{\mathrm{floor}}^2e_{\mathrm{gel}}^2v_0^2.
-$$
+```
 
 Equivalently,
 
-$$
+```math
 K_{\mathrm{core},f}=
 \frac{v_0^2}{2}
 \left(m_{\mathrm{ZnO}}+m_{\mathrm{gel}}\right)
@@ -201,19 +201,19 @@ m_{\mathrm{ZnO}}e_{\mathrm{ZnO}}^2+
 m_{\mathrm{gel}}e_{\mathrm{gel}}^2
 }{m_{\mathrm{ZnO}}+m_{\mathrm{gel}}}
 \right).
-$$
+```
 
 Comparing this expression with
 
-$$
+```math
 K_{\mathrm{core},f}=
 K_{\mathrm{core},0}
 e_{\mathrm{floor}}^2e_{\mathrm{internal}}^2
-$$
+```
 
 gives
 
-$$
+```math
 e_{\mathrm{eff}}^2(c(t))=
 e_{\mathrm{floor}}^2
 \frac{
@@ -222,11 +222,11 @@ m_{\mathrm{gel}}(c(t))e_{\mathrm{gel}}^2
 }{
 m_{\mathrm{ZnO}}(c(t))+m_{\mathrm{gel}}(c(t))
 },
-$$
+```
 
 or, in the form implemented in the code,
 
-$$
+```math
 e_{\mathrm{eff}}(c(t))=
 e_{\mathrm{floor}}
 \sqrt{
@@ -237,7 +237,7 @@ m_{\mathrm{gel}}(c(t))e_{\mathrm{gel}}^2
 m_{\mathrm{ZnO}}(c(t))+m_{\mathrm{gel}}(c(t))
 }
 }.
-$$
+```
 
 This expression connects the changing internal geometry directly to the measured COR.
 
@@ -249,20 +249,20 @@ I discharged an LR6 alkaline battery through a monitored circuit while an Arduin
 
 The sound waveform identifies the consecutive battery-brick impacts more precisely than direct visual height measurements. For a ballistic rebound, the height associated with the interval $\Delta t_{\mathrm{bounce}}$ is
 
-$$
+```math
 h_{\mathrm{bounce}}=
 \frac{1}{2}g
 \left(\frac{\Delta t_{\mathrm{bounce}}}{2}\right)^2.
-$$
+```
 
 For $N$ consecutive rebound pairs, I calculated the average COR as
 
-$$
+```math
 \mathrm{COR}=
 \frac{1}{N}
 \sum_{n=1}^{N}
 \sqrt{\frac{h_{n+1}}{h_n}}.
-$$
+```
 
 The experimental COR increases nonlinearly with discharge and agrees with the curve obtained from $Q(t)\rightarrow c(t)\rightarrow e_{\mathrm{eff}}(t)$.
 
