@@ -1,0 +1,23 @@
+{
+  "model_parameters": {
+    "outer_radius_m": 0.0045,
+    "collector_radius_m": 0.0005,
+    "effective_length_m": 0.05,
+    "zinc_oxide_molar_mass_kg_mol": 0.08141,
+    "zinc_oxide_formation_density_kg_m3": 1178.0,
+    "gel_density_kg_m3": 3000.0,
+    "zinc_oxide_weight_density_kg_m3": 5600.0,
+    "shell_floor_cor": 0.82,
+    "initial_cor": 0.466,
+    "converted_cor": 0.817
+  },
+  "weight_mode": "mass",
+  "full_conversion_charge_c": 8772.203544051188,
+  "comparison": {
+    "n_points": 8,
+    "rmse": 0.029304214013566872,
+    "mae": 0.023115177959264675,
+    "r_squared": 0.9531064318846175
+  },
+  "note": "Initial and converted COR values are model reference parameters; statistics are descriptive, not an independent fit validation."
+}
