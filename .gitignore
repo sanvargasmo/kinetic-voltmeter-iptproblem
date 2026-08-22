@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+results/discharge/
+notebooks/.ipynb_checkpoints/
+notebooks/original/
+data/raw/
+*.m4a
+*.wav
